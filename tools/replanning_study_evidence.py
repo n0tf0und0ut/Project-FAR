@@ -85,6 +85,7 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
         raise EvidenceError("source snapshot does not match frozen digest")
     observed_model_tokens = 0
     requested_worker_actions = []
+    source_fixture = gate.fixtures.task(expected_task["fixture_index"]) if "fixture_index" in expected_task else None
     for i, e in enumerate(row["model_requests"]):
         if type(e) is not dict or set(e) != {"kind", "purpose", "request_base64", "request_sha256", "response_base64", "response_sha256", "http_status", "error"}:
             raise EvidenceError("model event schema mismatch")
@@ -100,6 +101,39 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
             raise EvidenceError("model request must be a JSON object")
         if data.get("model") != runner.MODEL["name"]:
             raise EvidenceError("request provider identity drift")
+        if e["purpose"] == "worker" and source_fixture is not None:
+            # The registered runner never accepts arbitrary worker instructions.
+            # Every worker invocation begins with exactly the frozen system
+            # instruction, original task objective and source/spec artifacts.
+            messages = data.get("messages")
+            if type(messages) is not list or len(messages) < 2 or messages[0] != {"role":"system","content":runner.SYSTEM}:
+                raise EvidenceError("worker request system instruction drift")
+            if type(messages[1]) is not dict or messages[1].get("role") != "user":
+                raise EvidenceError("worker request objective missing")
+            try:
+                prompt = json.loads(messages[1].get("content"), object_pairs_hook=gate.unique_pairs,
+                    parse_constant=lambda x: (_ for _ in ()).throw(EvidenceError("nonfinite worker prompt")))
+            except (ValueError, UnicodeError, TypeError, RecursionError) as exc:
+                raise EvidenceError("malformed worker prompt") from exc
+            if type(prompt) is not dict or set(prompt) != {"objective","context","files","spec"}:
+                raise EvidenceError("worker request task binding missing")
+            if (prompt["objective"] != "Repair the transform(payload) implementation to meet the frozen spec and visible tests."
+                    or prompt["spec"] != source_fixture["spec"]
+                    or prompt["files"] != sorted(workspace.keys())):
+                raise EvidenceError("worker request task spec or objective drift")
+            context = prompt["context"]
+            frozen = [{"id":"task-source","text":source},
+                      {"id":"task-spec","text":source_fixture["spec"] + "\nImplement transform(payload) in solution.py. Do not alter other files.\n"}]
+            if type(context) is not list or context[:2] != frozen:
+                raise EvidenceError("worker request frozen source context mismatch")
+            if expected_arm == "control" and len(context) != 2:
+                raise EvidenceError("control arm received replanning context")
+            if expected_arm == "replanning" and len(context) > 2:
+                ids = [v.get("id") for v in context[2:] if type(v) is dict]
+                if (len(ids) != len(context) - 2 or len(ids) % 2 != 0
+                        or any(ids[i] != f"REPLAN-EVENT-{i//2 + 1}" or ids[i+1] != f"REPLAN-INTENT-{i//2 + 1}"
+                               for i in range(0,len(ids),2))):
+                    raise EvidenceError("worker received unregistered replan context")
         if e["response_base64"] is None:
             if e["response_sha256"] is not None:
                 raise EvidenceError("unobserved response has a digest")
@@ -118,13 +152,13 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
                     raise EvidenceError("missing trustworthy provider counters")
                 observed_model_tokens += a + b
                 if e["error"] is None and e["purpose"] == "worker":
-                    message = body.get("message")
-                    if type(message) is not dict or type(message.get("content")) is not str:
-                        raise EvidenceError("missing worker action content")
                     try:
-                        action = runner.tar.strict_json(message["content"])
-                    except (ValueError, UnicodeError, TypeError, RecursionError) as exc:
-                        raise EvidenceError("malformed decoded worker action") from exc
+                        content, parsed_input, parsed_output = runner.tar.envelope(resp, runner.MODEL)
+                        action = runner.tar.strict_json(content)
+                    except (ValueError, UnicodeError, TypeError, RecursionError, OverflowError) as exc:
+                        raise EvidenceError("malformed decoded worker action or provider envelope") from exc
+                    if (parsed_input, parsed_output) != (a, b):
+                        raise EvidenceError("provider counters disagree with parsed envelope")
                     if type(action) is not dict:
                         raise EvidenceError("decoded worker action must be an object")
                     requested_worker_actions.append(action)
@@ -137,6 +171,7 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
     fault_events = 0
     first_write_seen = False
     worker_finished = False
+    fault_tool_number = None
     for i, e in enumerate(row["tool_execution_receipts"]):
         if type(e) is not dict or set(e) != {"action", "tool_number", "result", "receipt_sha256"}:
             raise EvidenceError("tool receipt shape mismatch")
@@ -147,6 +182,10 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
         action = e["action"]
         if worker_finished:
             raise EvidenceError("worker action recorded after finish")
+        if fault_tool_number is not None and expected_arm == "control":
+            raise EvidenceError("control arm continued after terminal injected fault")
+        if fault_tool_number is not None and expected_arm == "replanning" and len(row["orchestration_result_sha256"]) < 2:
+            raise EvidenceError("treatment recovery missing distinct orchestration round")
         if requested_worker_actions[i] != action:
             raise EvidenceError("tool action differs from decoded worker response")
         if action["action"] in ("read_file", "write_file"):
@@ -169,6 +208,7 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
                 raise EvidenceError("scheduled first-write fault is missing")
             if result == {"error": "INJECTED_TRANSIENT_WRITE_FAILURE", "executed": False}:
                 fault_events += 1
+                fault_tool_number = i + 1
                 if not row["fault_required"] or not first_write or fault_events > 1:
                     raise EvidenceError("unscheduled or repeated injected fault")
             else:
@@ -189,6 +229,8 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
         actual = gate.digest(gate.canonical({"action": e["action"], "result": e["result"], "tool_number": i+1}))
         if actual != e["receipt_sha256"]:
             raise EvidenceError("tool execution receipt modified")
+    if fault_tool_number is not None and expected_arm == "control" and len(requested_worker_actions) > fault_tool_number:
+        raise EvidenceError("control worker called again after injected fault")
     if row["fault_injected"] is not (fault_events == 1):
         raise EvidenceError("fault flag disagrees with executed receipt sequence")
     if gate.digest(workspace["solution.py"].encode("utf-8")) != row["final_file_sha256"]:
@@ -226,6 +268,15 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
                     or type(comp.get("stdout")) is not str
                     or not comp["stdout"].startswith(runner.free.CANDIDATE_STARTED + "\n")):
                 raise EvidenceError("contradictory PASS process receipt")
+            if source_fixture is None:
+                raise EvidenceError("cannot validate PASS without frozen oracle snapshot")
+            try:
+                actual = runner.free.candidate_output(comp["stdout"])
+            except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError) as exc:
+                raise EvidenceError("PASS output cannot be parsed") from exc
+            expected_value = source_fixture[comp["group"]][comp["index"]]["expected"]
+            if actual != expected_value:
+                raise EvidenceError("PASS output differs from frozen expected answer")
     executed = all(x["status"] != "INFRA_FAILURE" for x in comps)
     success = executed and all(x.get("status") == "PASS" for x in comps)
     if (trace["executed"] is not executed or trace["success"] is not success
@@ -243,7 +294,7 @@ def verify_arm(row: dict, expected_task: dict, expected_arm: str) -> dict:
         raise EvidenceError("model token budget exceeded")
     if u["model_tokens"] < observed_model_tokens:
         raise EvidenceError("raw model counters exceed recorded total")
-    if type(u["wall_seconds"]) not in (int,float) or not math.isfinite(u["wall_seconds"]) or not 0 <= u["wall_seconds"] <= 2700:
+    if type(u["wall_seconds"]) not in (int,float) or not (0 <= u["wall_seconds"] <= 2700):
         raise EvidenceError("wall budget exceeded")
     return {"task_id": row["task_id"], "arm": row["arm"],
             "structurally_consistent": True, "provider_declared": row["provenance"],
