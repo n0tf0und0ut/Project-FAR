@@ -93,7 +93,7 @@ class StructuralReplayTests(unittest.TestCase):
         # The matching synthetic model response and receipt are bound together.
         from base64 import b64encode
         model_response=gate.canonical({"model":runner.MODEL["name"], "done":True,
-            "message":{"content":gate.canonical(action).decode()}, "prompt_eval_count":0,"eval_count":0})
+            "message":{"role":"assistant","content":gate.canonical(action).decode()}, "prompt_eval_count":0,"eval_count":0})
         model_request=gate.canonical({"model":runner.MODEL["name"]})
         row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
             "request_base64":b64encode(model_request).decode(),"request_sha256":gate.digest(model_request),
@@ -165,7 +165,7 @@ class StructuralReplayTests(unittest.TestCase):
         from base64 import b64encode
         req=gate.canonical({"model":runner.MODEL["name"]})
         resp=gate.canonical({"model":runner.MODEL["name"],"done":True,
-             "message":{"content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
+             "message":{"role":"assistant","content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
         row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
             "request_base64":b64encode(req).decode(),"request_sha256":gate.digest(req),
             "response_base64":b64encode(resp).decode(),"response_sha256":gate.digest(resp),
@@ -194,7 +194,7 @@ class StructuralReplayTests(unittest.TestCase):
         import base64
         request=gate.canonical({"model":runner.MODEL["name"]})
         response=gate.canonical({"model":runner.MODEL["name"],"done":True,
-            "message":{"content":gate.canonical({"action":"finish"}).decode()},
+            "message":{"role":"assistant","content":gate.canonical({"action":"finish"}).decode()},
             "prompt_eval_count":0,"eval_count":0})
         row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
             "request_base64":base64.b64encode(request).decode(),"request_sha256":gate.digest(request),
@@ -225,7 +225,7 @@ class StructuralReplayTests(unittest.TestCase):
             "receipt_sha256":gate.digest(gate.canonical({"action":action,"tool_number":1,"result":result}))}]
         req=gate.canonical({"model":runner.MODEL["name"]})
         resp=gate.canonical({"model":runner.MODEL["name"],"done":True,
-            "message":{"content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
+            "message":{"role":"assistant","content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
         row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
             "request_base64":base64.b64encode(req).decode(),"request_sha256":gate.digest(req),
             "response_base64":base64.b64encode(resp).decode(),"response_sha256":gate.digest(resp),
@@ -246,7 +246,7 @@ class StructuralReplayTests(unittest.TestCase):
         row["model_requests"]=[];row["tool_execution_receipts"]=[]
         for i,(action,result) in enumerate(zip(actions,results)):
             resp=gate.canonical({"model":runner.MODEL["name"],"done":True,
-                "message":{"content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
+                "message":{"role":"assistant","content":gate.canonical(action).decode()},"prompt_eval_count":0,"eval_count":0})
             row["model_requests"].append({"kind":"synthetic_provider_test","purpose":"worker",
                 "request_base64":base64.b64encode(req).decode(),"request_sha256":gate.digest(req),
                 "response_base64":base64.b64encode(resp).decode(),"response_sha256":gate.digest(resp),
@@ -303,6 +303,89 @@ class StructuralReplayTests(unittest.TestCase):
         raw=gate.canonical(tr).decode()
         row["grade"].update(trace=raw,trace_sha256=gate.digest(raw.encode()),success=True,exit_status=0)
         with self.assertRaisesRegex(ev.EvidenceError,"contradictory PASS process receipt"):self.check(row)
+
+
+
+    def test_control_arm_cannot_continue_after_transient_write_fault(self):
+        import base64
+        row=copy.deepcopy(self.row)
+        actions=[{"action":"write_file","path":"solution.py","content":"fixed"},
+                 {"action":"write_file","path":"solution.py","content":"fixed"}]
+        results=[{"error":"INJECTED_TRANSIENT_WRITE_FAILURE","executed":False},
+                 {"written":"solution.py","sha256":gate.digest(b"fixed")}]
+        req=gate.canonical({"model":runner.MODEL["name"]})
+        row["model_requests"]=[];row["tool_execution_receipts"]=[]
+        for i,(a,r) in enumerate(zip(actions,results)):
+            response=gate.canonical({"model":runner.MODEL["name"],"done":True,
+                "message":{"role":"assistant","content":gate.canonical(a).decode()},
+                "prompt_eval_count":0,"eval_count":0})
+            row["model_requests"].append({"kind":"synthetic_provider_test","purpose":"worker",
+                "request_base64":base64.b64encode(req).decode(),"request_sha256":gate.digest(req),
+                "response_base64":base64.b64encode(response).decode(),"response_sha256":gate.digest(response),
+                "http_status":200,"error":None})
+            row["tool_execution_receipts"].append({"action":a,"tool_number":i+1,"result":r,
+                "receipt_sha256":gate.digest(gate.canonical({"action":a,"tool_number":i+1,"result":r}))})
+        row.update(fault_required=True,fault_injected=True,final_file_sha256=gate.digest(b"fixed"))
+        row["usage"]["tool_calls"]=2
+        with self.assertRaisesRegex(ev.EvidenceError,"control arm continued after terminal injected fault"):
+            self.check(row,{**self.task,"interrupted":True})
+
+    def test_large_integer_wall_seconds_cannot_abort_census(self):
+        row=copy.deepcopy(self.row);row["usage"]["wall_seconds"]=10**400
+        with self.assertRaisesRegex(ev.EvidenceError,"wall budget exceeded"):
+            self.check(row)
+
+    def test_unrecognized_model_message_role_cannot_authorize_tool(self):
+        import base64
+        row=copy.deepcopy(self.row)
+        action={"action":"finish"};result={"finished":True}
+        req=gate.canonical({"model":runner.MODEL["name"]})
+        resp=gate.canonical({"model":runner.MODEL["name"],"done":True,
+            "message":{"role":"user","content":gate.canonical(action).decode()},
+            "prompt_eval_count":0,"eval_count":0})
+        row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
+            "request_base64":base64.b64encode(req).decode(),"request_sha256":gate.digest(req),
+            "response_base64":base64.b64encode(resp).decode(),"response_sha256":gate.digest(resp),
+            "http_status":200,"error":None}]
+        row["tool_execution_receipts"]=[{"action":action,"tool_number":1,"result":result,
+            "receipt_sha256":gate.digest(gate.canonical({"action":action,"tool_number":1,"result":result}))}]
+        row["usage"]["tool_calls"]=1
+        with self.assertRaisesRegex(ev.EvidenceError,"provider envelope"):
+            self.check(row)
+
+    def test_frozen_worker_prompt_cannot_substitute_objective_or_source(self):
+        import base64
+        fixture=gate.fixtures.task(0)
+        task={"task_id":fixture["task_id"],"fixture_index":0,"source_sha256":gate.digest(fixture["source"].encode()),"interrupted":False}
+        row=copy.deepcopy(self.row)
+        row.update(task_id=fixture["task_id"],initial_file_sha256=task["source_sha256"],
+                   final_file_sha256=task["source_sha256"])
+        prompt={"objective":"Do the wrong task", "context":[{"id":"task-source","text":fixture["source"]},
+               {"id":"task-spec","text":fixture["spec"]+"\nImplement transform(payload) in solution.py. Do not alter other files.\n"}],
+               "files":["README.md","solution.py","test_public.py"],"spec":fixture["spec"]}
+        req=gate.canonical({"model":runner.MODEL["name"],"messages":[{"role":"system","content":runner.SYSTEM},
+                             {"role":"user","content":gate.canonical(prompt).decode()}]})
+        row["model_requests"]=[{"kind":"synthetic_provider_test","purpose":"worker",
+            "request_base64":base64.b64encode(req).decode(),"request_sha256":gate.digest(req),
+            "response_base64":None,"response_sha256":None,"http_status":None,"error":None}]
+        with self.assertRaisesRegex(ev.EvidenceError,"worker request task spec or objective drift"):
+            self.check(row,task)
+
+    def test_claimed_pass_rejects_malformed_started_stdout(self):
+        fixture=gate.fixtures.task(0)
+        task={"task_id":fixture["task_id"],"fixture_index":0,"source_sha256":gate.digest(fixture["source"].encode()),"interrupted":False}
+        row=copy.deepcopy(self.row)
+        row.update(task_id=fixture["task_id"],initial_file_sha256=task["source_sha256"],
+                   final_file_sha256=task["source_sha256"])
+        trace=json.loads(row["grade"]["trace"])
+        for x in trace["comparisons"]:
+            x.update(status="PASS",exit_code=0,timed_out=False,output_limited=False,
+                     stdout=runner.free.CANDIDATE_STARTED+"\nnot JSON")
+        trace.update(executed=True,success=True)
+        raw=gate.canonical(trace).decode()
+        row["grade"].update(trace=raw,trace_sha256=gate.digest(raw.encode()),success=True,exit_status=0)
+        with self.assertRaisesRegex(ev.EvidenceError,"PASS output cannot be parsed"):
+            self.check(row,task)
 
 
 if __name__=="__main__":unittest.main()
