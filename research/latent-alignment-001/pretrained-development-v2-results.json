@@ -1,0 +1,881 @@
+{
+  "status": "DEVELOPMENT_GATE_PASS",
+  "counts": {
+    "source": 1209,
+    "eligible": 1105,
+    "mutually_recalled": 431,
+    "train": 257,
+    "validation": 99,
+    "test": 75,
+    "validation_pairs": 84,
+    "test_pairs": 64
+  },
+  "selected_layers": [
+    6,
+    13
+  ],
+  "validation_cross": 23,
+  "test_n": 64,
+  "test_counts": {
+    "native": 0,
+    "self": 28,
+    "cross": 16,
+    "shuffled": 7,
+    "random": 1
+  },
+  "records": [
+    {
+      "donor": 10,
+      "recipient": 86,
+      "relation": "P30",
+      "target": 17821,
+      "predictions": {
+        "native": 5255,
+        "self": 17821,
+        "cross": 17821,
+        "shuffled": 3518,
+        "random": 5255
+      }
+    },
+    {
+      "donor": 50,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 15461,
+        "cross": 15461,
+        "shuffled": 5048,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 58,
+      "recipient": 811,
+      "relation": "P495",
+      "target": 3085,
+      "predictions": {
+        "native": 3089,
+        "self": 3089,
+        "cross": 260,
+        "shuffled": 284,
+        "random": 284
+      }
+    },
+    {
+      "donor": 59,
+      "recipient": 439,
+      "relation": "P407",
+      "target": 5071,
+      "predictions": {
+        "native": 3432,
+        "self": 5071,
+        "cross": 3432,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 86,
+      "recipient": 462,
+      "relation": "P30",
+      "target": 5255,
+      "predictions": {
+        "native": 1910,
+        "self": 5255,
+        "cross": 3089,
+        "shuffled": 1910,
+        "random": 1910
+      }
+    },
+    {
+      "donor": 127,
+      "recipient": 174,
+      "relation": "P20",
+      "target": 23289,
+      "predictions": {
+        "native": 7042,
+        "self": 7042,
+        "cross": 7042,
+        "shuffled": 7042,
+        "random": 7042
+      }
+    },
+    {
+      "donor": 130,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 5048,
+        "cross": 5048,
+        "shuffled": 15461,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 140,
+      "recipient": 318,
+      "relation": "P937",
+      "target": 4528,
+      "predictions": {
+        "native": 7042,
+        "self": 4528,
+        "cross": 7042,
+        "shuffled": 7042,
+        "random": 7042
+      }
+    },
+    {
+      "donor": 161,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 15461,
+        "cross": 15461,
+        "shuffled": 5048,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 162,
+      "recipient": 808,
+      "relation": "P101",
+      "target": 6944,
+      "predictions": {
+        "native": 16387,
+        "self": 5147,
+        "cross": 6944,
+        "shuffled": 2583,
+        "random": 260
+      }
+    },
+    {
+      "donor": 174,
+      "recipient": 413,
+      "relation": "P20",
+      "target": 7042,
+      "predictions": {
+        "native": 4528,
+        "self": 7042,
+        "cross": 7042,
+        "shuffled": 7042,
+        "random": 650
+      }
+    },
+    {
+      "donor": 180,
+      "recipient": 278,
+      "relation": "P140",
+      "target": 15461,
+      "predictions": {
+        "native": 5048,
+        "self": 5048,
+        "cross": 5048,
+        "shuffled": 5048,
+        "random": 5048
+      }
+    },
+    {
+      "donor": 192,
+      "recipient": 1071,
+      "relation": "P37",
+      "target": 22242,
+      "predictions": {
+        "native": 3432,
+        "self": 22242,
+        "cross": 22242,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 194,
+      "recipient": 386,
+      "relation": "P364",
+      "target": 5071,
+      "predictions": {
+        "native": 3432,
+        "self": 3432,
+        "cross": 3432,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 203,
+      "recipient": 625,
+      "relation": "P17",
+      "target": 7158,
+      "predictions": {
+        "native": 6054,
+        "self": 6054,
+        "cross": 6054,
+        "shuffled": 6054,
+        "random": 6054
+      }
+    },
+    {
+      "donor": 247,
+      "recipient": 738,
+      "relation": "P449",
+      "target": 43281,
+      "predictions": {
+        "native": 15307,
+        "self": 15307,
+        "cross": 15307,
+        "shuffled": 15307,
+        "random": 15307
+      }
+    },
+    {
+      "donor": 258,
+      "recipient": 811,
+      "relation": "P495",
+      "target": 3085,
+      "predictions": {
+        "native": 3089,
+        "self": 3089,
+        "cross": 3089,
+        "shuffled": 3089,
+        "random": 284
+      }
+    },
+    {
+      "donor": 278,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 5048,
+        "cross": 5048,
+        "shuffled": 5048,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 318,
+      "recipient": 410,
+      "relation": "P937",
+      "target": 7042,
+      "predictions": {
+        "native": 4528,
+        "self": 7042,
+        "cross": 4528,
+        "shuffled": 4528,
+        "random": 4528
+      }
+    },
+    {
+      "donor": 333,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 5048,
+        "cross": 15461,
+        "shuffled": 5048,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 386,
+      "recipient": 1057,
+      "relation": "P364",
+      "target": 3432,
+      "predictions": {
+        "native": 9355,
+        "self": 9355,
+        "cross": 9355,
+        "shuffled": 9355,
+        "random": 9355
+      }
+    },
+    {
+      "donor": 393,
+      "recipient": 1071,
+      "relation": "P37",
+      "target": 22242,
+      "predictions": {
+        "native": 3432,
+        "self": 22242,
+        "cross": 22242,
+        "shuffled": 12428,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 398,
+      "recipient": 539,
+      "relation": "P103",
+      "target": 3432,
+      "predictions": {
+        "native": 6103,
+        "self": 6103,
+        "cross": 3432,
+        "shuffled": 6103,
+        "random": 6103
+      }
+    },
+    {
+      "donor": 410,
+      "recipient": 318,
+      "relation": "P937",
+      "target": 4528,
+      "predictions": {
+        "native": 7042,
+        "self": 7042,
+        "cross": 7042,
+        "shuffled": 7042,
+        "random": 7042
+      }
+    },
+    {
+      "donor": 413,
+      "recipient": 127,
+      "relation": "P20",
+      "target": 4528,
+      "predictions": {
+        "native": 23289,
+        "self": 4528,
+        "cross": 4528,
+        "shuffled": 7042,
+        "random": 18252
+      }
+    },
+    {
+      "donor": 419,
+      "recipient": 539,
+      "relation": "P103",
+      "target": 3432,
+      "predictions": {
+        "native": 6103,
+        "self": 6103,
+        "cross": 6103,
+        "shuffled": 6103,
+        "random": 6103
+      }
+    },
+    {
+      "donor": 434,
+      "recipient": 1114,
+      "relation": "P276",
+      "target": 9558,
+      "predictions": {
+        "native": 27093,
+        "self": 27093,
+        "cross": 27093,
+        "shuffled": 27093,
+        "random": 27093
+      }
+    },
+    {
+      "donor": 439,
+      "recipient": 59,
+      "relation": "P407",
+      "target": 3432,
+      "predictions": {
+        "native": 5071,
+        "self": 3432,
+        "cross": 3432,
+        "shuffled": 13792,
+        "random": 260
+      }
+    },
+    {
+      "donor": 462,
+      "recipient": 870,
+      "relation": "P30",
+      "target": 1910,
+      "predictions": {
+        "native": 5255,
+        "self": 1910,
+        "cross": 5255,
+        "shuffled": 3518,
+        "random": 5255
+      }
+    },
+    {
+      "donor": 485,
+      "recipient": 1126,
+      "relation": "P36",
+      "target": 28030,
+      "predictions": {
+        "native": 21538,
+        "self": 28030,
+        "cross": 7042,
+        "shuffled": 450,
+        "random": 717
+      }
+    },
+    {
+      "donor": 492,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 5048,
+        "cross": 5048,
+        "shuffled": 5048,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 493,
+      "recipient": 539,
+      "relation": "P103",
+      "target": 3432,
+      "predictions": {
+        "native": 6103,
+        "self": 3432,
+        "cross": 6103,
+        "shuffled": 6103,
+        "random": 6103
+      }
+    },
+    {
+      "donor": 495,
+      "recipient": 881,
+      "relation": "P176",
+      "target": 10910,
+      "predictions": {
+        "native": 23423,
+        "self": 24240,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 539,
+      "recipient": 398,
+      "relation": "P103",
+      "target": 6103,
+      "predictions": {
+        "native": 3432,
+        "self": 3432,
+        "cross": 3432,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 544,
+      "recipient": 1185,
+      "relation": "P27",
+      "target": 12598,
+      "predictions": {
+        "native": 3089,
+        "self": 12598,
+        "cross": 3089,
+        "shuffled": 3089,
+        "random": 3089
+      }
+    },
+    {
+      "donor": 569,
+      "recipient": 929,
+      "relation": "P178",
+      "target": 5837,
+      "predictions": {
+        "native": 10594,
+        "self": 10594,
+        "cross": 10594,
+        "shuffled": 10594,
+        "random": 10594
+      }
+    },
+    {
+      "donor": 625,
+      "recipient": 659,
+      "relation": "P17",
+      "target": 6054,
+      "predictions": {
+        "native": 7597,
+        "self": 7597,
+        "cross": 7597,
+        "shuffled": 7597,
+        "random": 7597
+      }
+    },
+    {
+      "donor": 642,
+      "recipient": 398,
+      "relation": "P103",
+      "target": 6103,
+      "predictions": {
+        "native": 3432,
+        "self": 3432,
+        "cross": 3432,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 648,
+      "recipient": 881,
+      "relation": "P176",
+      "target": 10910,
+      "predictions": {
+        "native": 23423,
+        "self": 260,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 659,
+      "recipient": 203,
+      "relation": "P17",
+      "target": 7597,
+      "predictions": {
+        "native": 7158,
+        "self": 7158,
+        "cross": 7158,
+        "shuffled": 7158,
+        "random": 7158
+      }
+    },
+    {
+      "donor": 686,
+      "recipient": 127,
+      "relation": "P20",
+      "target": 4528,
+      "predictions": {
+        "native": 23289,
+        "self": 4528,
+        "cross": 4528,
+        "shuffled": 7042,
+        "random": 1315
+      }
+    },
+    {
+      "donor": 738,
+      "recipient": 247,
+      "relation": "P449",
+      "target": 15307,
+      "predictions": {
+        "native": 43281,
+        "self": 260,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 808,
+      "recipient": 846,
+      "relation": "P101",
+      "target": 16387,
+      "predictions": {
+        "native": 2321,
+        "self": 5897,
+        "cross": 2321,
+        "shuffled": 4414,
+        "random": 5550
+      }
+    },
+    {
+      "donor": 811,
+      "recipient": 58,
+      "relation": "P495",
+      "target": 3089,
+      "predictions": {
+        "native": 3085,
+        "self": 3089,
+        "cross": 3085,
+        "shuffled": 4649,
+        "random": 3085
+      }
+    },
+    {
+      "donor": 846,
+      "recipient": 1027,
+      "relation": "P101",
+      "target": 2321,
+      "predictions": {
+        "native": 17271,
+        "self": 1108,
+        "cross": 1108,
+        "shuffled": 216,
+        "random": 476
+      }
+    },
+    {
+      "donor": 870,
+      "recipient": 975,
+      "relation": "P30",
+      "target": 5255,
+      "predictions": {
+        "native": 1910,
+        "self": 5255,
+        "cross": 5255,
+        "shuffled": 1910,
+        "random": 1910
+      }
+    },
+    {
+      "donor": 881,
+      "recipient": 912,
+      "relation": "P176",
+      "target": 23423,
+      "predictions": {
+        "native": 10910,
+        "self": 23423,
+        "cross": 10910,
+        "shuffled": 260,
+        "random": 10910
+      }
+    },
+    {
+      "donor": 906,
+      "recipient": 1005,
+      "relation": "P127",
+      "target": 4521,
+      "predictions": {
+        "native": 15307,
+        "self": 15307,
+        "cross": 15307,
+        "shuffled": 3432,
+        "random": 15307
+      }
+    },
+    {
+      "donor": 912,
+      "recipient": 881,
+      "relation": "P176",
+      "target": 10910,
+      "predictions": {
+        "native": 23423,
+        "self": 260,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 929,
+      "recipient": 1196,
+      "relation": "P178",
+      "target": 10594,
+      "predictions": {
+        "native": 16331,
+        "self": 16331,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 975,
+      "recipient": 10,
+      "relation": "P30",
+      "target": 1910,
+      "predictions": {
+        "native": 17821,
+        "self": 1910,
+        "cross": 3518,
+        "shuffled": 3518,
+        "random": 3518
+      }
+    },
+    {
+      "donor": 1005,
+      "recipient": 906,
+      "relation": "P127",
+      "target": 15307,
+      "predictions": {
+        "native": 4521,
+        "self": 4521,
+        "cross": 4521,
+        "shuffled": 4521,
+        "random": 4521
+      }
+    },
+    {
+      "donor": 1027,
+      "recipient": 162,
+      "relation": "P101",
+      "target": 17271,
+      "predictions": {
+        "native": 6944,
+        "self": 6944,
+        "cross": 6944,
+        "shuffled": 6944,
+        "random": 7921
+      }
+    },
+    {
+      "donor": 1057,
+      "recipient": 194,
+      "relation": "P364",
+      "target": 9355,
+      "predictions": {
+        "native": 5071,
+        "self": 9355,
+        "cross": 12428,
+        "shuffled": 12428,
+        "random": 260
+      }
+    },
+    {
+      "donor": 1071,
+      "recipient": 192,
+      "relation": "P37",
+      "target": 3432,
+      "predictions": {
+        "native": 22242,
+        "self": 3432,
+        "cross": 3432,
+        "shuffled": 3432,
+        "random": 3432
+      }
+    },
+    {
+      "donor": 1092,
+      "recipient": 180,
+      "relation": "P140",
+      "target": 5048,
+      "predictions": {
+        "native": 15461,
+        "self": 5048,
+        "cross": 5048,
+        "shuffled": 15461,
+        "random": 15461
+      }
+    },
+    {
+      "donor": 1099,
+      "recipient": 58,
+      "relation": "P495",
+      "target": 3089,
+      "predictions": {
+        "native": 3085,
+        "self": 3085,
+        "cross": 3089,
+        "shuffled": 4649,
+        "random": 3085
+      }
+    },
+    {
+      "donor": 1114,
+      "recipient": 434,
+      "relation": "P276",
+      "target": 27093,
+      "predictions": {
+        "native": 9558,
+        "self": 9558,
+        "cross": 9558,
+        "shuffled": 9558,
+        "random": 9558
+      }
+    },
+    {
+      "donor": 1126,
+      "recipient": 1154,
+      "relation": "P36",
+      "target": 21538,
+      "predictions": {
+        "native": 18921,
+        "self": 21538,
+        "cross": 284,
+        "shuffled": 284,
+        "random": 18921
+      }
+    },
+    {
+      "donor": 1141,
+      "recipient": 318,
+      "relation": "P937",
+      "target": 4528,
+      "predictions": {
+        "native": 7042,
+        "self": 4528,
+        "cross": 7042,
+        "shuffled": 7042,
+        "random": 7042
+      }
+    },
+    {
+      "donor": 1154,
+      "recipient": 485,
+      "relation": "P36",
+      "target": 18921,
+      "predictions": {
+        "native": 28030,
+        "self": 28030,
+        "cross": 28030,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 1185,
+      "recipient": 544,
+      "relation": "P27",
+      "target": 3089,
+      "predictions": {
+        "native": 12598,
+        "self": 260,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 1186,
+      "recipient": 247,
+      "relation": "P449",
+      "target": 15307,
+      "predictions": {
+        "native": 43281,
+        "self": 260,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      }
+    },
+    {
+      "donor": 1196,
+      "recipient": 569,
+      "relation": "P178",
+      "target": 16331,
+      "predictions": {
+        "native": 5837,
+        "self": 5837,
+        "cross": 5837,
+        "shuffled": 260,
+        "random": 260
+      }
+    }
+  ],
+  "seconds": 157.562459802,
+  "independent_recount": {
+    "n": 64,
+    "counts": {
+      "native": 0,
+      "self": 28,
+      "cross": 16,
+      "shuffled": 7,
+      "random": 1
+    },
+    "gate": true,
+    "advantage_pp": 14.0625
+  },
+  "provenance": {
+    "run_id": 47410135219,
+    "job_id": 145311119659,
+    "head_sha": "ae1b7086979f489e7c0bc37be158f91810c09e89",
+    "artifact_id": 15881437019,
+    "artifact_zip_sha256": "fb5dc80d14481d789c8192a9c4444100b9efac26af6e5fe1c8b8cd41d9965c5c",
+    "source": "Completed job log JSON; normalized serialization; artifact digest reported by upload step, not independently hashed"
+  }
+}

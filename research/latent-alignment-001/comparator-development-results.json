@@ -1,0 +1,717 @@
+{
+  "scope": "existing W4 development fixtures only; declared tables, not external truth; no EFR or seven-arm result",
+  "status": "PASS",
+  "count": 12,
+  "records": [
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/argumentation-lossy.json",
+      "sha256": "4d2079d21a8ef9d94999ba4fda7100d10145c3512699e94fa6251bb07b543aec",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.16974673900000425,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.ar.b_over_a",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.02821982700000092,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": [
+                "A"
+              ],
+              "behavior_b": [
+                "B"
+              ],
+              "case_a": "case.ar.a_over_b",
+              "case_b": "case.ar.b_over_a",
+              "representation": {
+                "arguments": [
+                  "A",
+                  "B"
+                ],
+                "attacks": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "B",
+                    "A"
+                  ]
+                ]
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/argumentation-repaired.json",
+      "sha256": "1ac74ce88366e1e2f3e502831e98b2cd232116357e223f20e5f1d8f2297245b4",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.125613027,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.028154504999996277,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "arguments": [
+                  "A",
+                  "B"
+                ],
+                "attacks": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "defeats": [
+                  [
+                    "A",
+                    "B"
+                  ]
+                ],
+                "strict_preference": [
+                  [
+                    "A",
+                    "B"
+                  ]
+                ]
+              },
+              "required_behavior": [
+                "A"
+              ]
+            },
+            {
+              "representation": {
+                "arguments": [
+                  "A",
+                  "B"
+                ],
+                "attacks": [
+                  [
+                    "A",
+                    "B"
+                  ],
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "defeats": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ],
+                "strict_preference": [
+                  [
+                    "B",
+                    "A"
+                  ]
+                ]
+              },
+              "required_behavior": [
+                "B"
+              ]
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/bayesian-causal-lossy.json",
+      "sha256": "9828c6a72b9f999186636d6e9569f89a186689e44e4b087f12adc77994247a42",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.12775545199999527,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.bc.ytox",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.02776758499999943,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": {
+                "denominator": 1,
+                "numerator": 0
+              },
+              "behavior_b": {
+                "denominator": 2,
+                "numerator": 1
+              },
+              "case_a": "case.bc.xtoy",
+              "case_b": "case.bc.ytox",
+              "representation": {
+                "observational": [
+                  {
+                    "probability": "1/2",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "probability": "1/2",
+                    "x": 1,
+                    "y": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/bayesian-causal-repaired.json",
+      "sha256": "68fdd6d206ec9d0aca8d7d32afccf671026dcd5c0f1554154e9bd35c5b25b8c8",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.12372061599999995,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.02760970199999946,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "do_X_0": [
+                  {
+                    "probability": "1",
+                    "x": 0,
+                    "y": 0
+                  }
+                ],
+                "observational": [
+                  {
+                    "probability": "1/2",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "probability": "1/2",
+                    "x": 1,
+                    "y": 1
+                  }
+                ]
+              },
+              "required_behavior": {
+                "denominator": 1,
+                "numerator": 0
+              }
+            },
+            {
+              "representation": {
+                "do_X_0": [
+                  {
+                    "probability": "1/2",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "probability": "1/2",
+                    "x": 0,
+                    "y": 1
+                  }
+                ],
+                "observational": [
+                  {
+                    "probability": "1/2",
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "probability": "1/2",
+                    "x": 1,
+                    "y": 1
+                  }
+                ]
+              },
+              "required_behavior": {
+                "denominator": 2,
+                "numerator": 1
+              }
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/formal-logic-lossy.json",
+      "sha256": "8071cdef4f44d069168735239190eedb743062321f223f24ad106790a7b5d4ad",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.12450832200000406,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.fl.t2",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.027591457999996294,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": false,
+              "behavior_b": true,
+              "case_a": "case.fl.t1",
+              "case_b": "case.fl.t2",
+              "representation": {
+                "satisfiable": true
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/formal-logic-repaired.json",
+      "sha256": "bb4451477becb1b4b8479a411290cad2489424907ccd88e17218b140804dc80f",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.12425135299999823,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.027829399999994564,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "models": [
+                  {
+                    "p": true,
+                    "q": false
+                  },
+                  {
+                    "p": true,
+                    "q": true
+                  }
+                ]
+              },
+              "required_behavior": false
+            },
+            {
+              "representation": {
+                "models": [
+                  {
+                    "p": true,
+                    "q": true
+                  }
+                ]
+              },
+              "required_behavior": true
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/model-based-reasoning-lossy.json",
+      "sha256": "f8c919330a7620e6ac749a0b3437affcb11ad3a74d54e9de29bbba69552520da",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.12633557099999848,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.mb.zero",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.027575077000001613,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": [
+                0,
+                1
+              ],
+              "behavior_b": [
+                0,
+                0
+              ],
+              "case_a": "case.mb.one",
+              "case_b": "case.mb.zero",
+              "representation": {
+                "initial_output": 0
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/model-based-reasoning-repaired.json",
+      "sha256": "e147f2b577a7340e8dd3bc582e250d9b4f5a1b1a16180ddb07858ada854b5c46",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.12228481500000044,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.027459412999995436,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "initial": "s0",
+                "outputs": {
+                  "s0": 0,
+                  "s1": 0
+                },
+                "transitions": [
+                  {
+                    "action": "a",
+                    "from": "s0",
+                    "to": "s1"
+                  }
+                ]
+              },
+              "required_behavior": [
+                0,
+                0
+              ]
+            },
+            {
+              "representation": {
+                "initial": "s0",
+                "outputs": {
+                  "s0": 0,
+                  "s1": 1
+                },
+                "transitions": [
+                  {
+                    "action": "a",
+                    "from": "s0",
+                    "to": "s1"
+                  }
+                ]
+              },
+              "required_behavior": [
+                0,
+                1
+              ]
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/proof-theory-lossy.json",
+      "sha256": "9cb7114370fbf7b561b308c5fdf31bfcb4107461483d9f1dfdeb2174d921bfd3",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.124326092000004,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.pt.identity",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.02752675699999685,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": false,
+              "behavior_b": true,
+              "case_a": "case.pt.cut",
+              "case_b": "case.pt.identity",
+              "representation": {
+                "end_sequent": "A|-A"
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/proof-theory-repaired.json",
+      "sha256": "4122b0d63007f62f2b24e49312589836e4f17364c1904b6d3068c455cb4734da",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.12690486999999706,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.028226998000000947,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "conclusion": "A|-A",
+                "cut_formula": "A",
+                "premises": [
+                  {
+                    "conclusion": "A|-A",
+                    "premises": [],
+                    "rule": "Identity"
+                  },
+                  {
+                    "conclusion": "A|-A",
+                    "premises": [],
+                    "rule": "Identity"
+                  }
+                ],
+                "rule": "Cut"
+              },
+              "required_behavior": false
+            },
+            {
+              "representation": {
+                "conclusion": "A|-A",
+                "premises": [],
+                "rule": "Identity"
+              },
+              "required_behavior": true
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/type-theory-lossy.json",
+      "sha256": "4ca97cc26b14f2cae0c43486bfd4979ea4d024382db5e0418ef15f4ef17880fe",
+      "expected_preservation": false,
+      "far": {
+        "code": 1,
+        "seconds": 0.12349101899999937,
+        "output": {
+          "diagnostics": [
+            {
+              "code": "FACTORIZATION_FAILURE",
+              "message": "d(r(x)) != beta(x) for case case.tt.nat",
+              "path": []
+            }
+          ],
+          "success": false
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.027723663999999815,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [
+            {
+              "behavior_a": false,
+              "behavior_b": true,
+              "case_a": "case.tt.bool",
+              "case_b": "case.tt.nat",
+              "representation": {
+                "raw_term": "x"
+              }
+            }
+          ],
+          "distinct_representation_values": 1,
+          "mapping": [],
+          "result": "INCONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    },
+    {
+      "fixture": "research/results/pca-w4-domain-contracts/type-theory-repaired.json",
+      "sha256": "458eee9a3cbfac5688dd3c6d0105c3d2235f2c7feb5b65f65000e3e600caeab2",
+      "expected_preservation": true,
+      "far": {
+        "code": 0,
+        "seconds": 0.12452117499999815,
+        "output": {
+          "diagnostics": [],
+          "success": true
+        },
+        "stderr": ""
+      },
+      "generic": {
+        "code": 0,
+        "seconds": 0.028041364999999985,
+        "output": {
+          "cases_checked": 2,
+          "conflicting_pairs": [],
+          "distinct_representation_values": 2,
+          "mapping": [
+            {
+              "representation": {
+                "context": {
+                  "x": "Bool"
+                },
+                "raw_term": "x"
+              },
+              "required_behavior": false
+            },
+            {
+              "representation": {
+                "context": {
+                  "x": "Nat"
+                },
+                "raw_term": "x"
+              },
+              "required_behavior": true
+            }
+          ],
+          "result": "CONSISTENT"
+        },
+        "stderr": ""
+      },
+      "pass": true
+    }
+  ],
+  "provenance": {
+    "run_id": 47379279843,
+    "job_id": 145202682914,
+    "head_sha": "43b5e2023438e49275e23dee135bcc0f4118e4c9",
+    "artifact_id": 15863861654,
+    "source": "Parsed completed GitHub Actions job log JSON; normalized serialization, not exact artifact bytes"
+  }
+}

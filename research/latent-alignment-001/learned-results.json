@@ -1,0 +1,3956 @@
+{
+  "scope": "synthetic learned models; all subjects seen in model training; held out from map fit; exploratory only",
+  "runs": [
+    {
+      "seed": 41,
+      "native_training_domain": {
+        "A": 384,
+        "B": 384,
+        "total": 384
+      },
+      "calibration_ids": [
+        13,
+        34,
+        62,
+        67,
+        121,
+        5,
+        63,
+        1,
+        95,
+        96,
+        127,
+        112,
+        69,
+        81,
+        39,
+        80,
+        65,
+        12,
+        86,
+        77,
+        87,
+        16,
+        85,
+        68,
+        114,
+        51,
+        49,
+        50,
+        52,
+        120,
+        91,
+        54,
+        42,
+        21,
+        27,
+        124,
+        122,
+        53,
+        38,
+        6,
+        84,
+        31,
+        41,
+        36,
+        37,
+        8,
+        2,
+        20,
+        107,
+        32,
+        94,
+        101,
+        102,
+        7,
+        125,
+        83,
+        3,
+        92,
+        45,
+        29,
+        78,
+        111,
+        116,
+        104,
+        106,
+        58,
+        19,
+        70,
+        89,
+        56,
+        103,
+        35,
+        71,
+        40,
+        46,
+        118,
+        108,
+        44,
+        59,
+        25,
+        24,
+        18,
+        0,
+        28,
+        74,
+        9,
+        64,
+        55,
+        119,
+        72,
+        97,
+        15,
+        26,
+        99,
+        23,
+        60
+      ],
+      "heldout_alignment_ids": [
+        88,
+        33,
+        75,
+        73,
+        4,
+        47,
+        123,
+        17,
+        22,
+        93,
+        109,
+        76,
+        117,
+        66,
+        90,
+        100,
+        105,
+        43,
+        48,
+        57,
+        115,
+        61,
+        79,
+        110,
+        82,
+        126,
+        30,
+        98,
+        10,
+        14,
+        11,
+        113
+      ],
+      "counts": {
+        "fact": {
+          "native": 0,
+          "self": 32,
+          "cross": 31,
+          "shuffled": 31,
+          "total": 32
+        },
+        "AND": {
+          "native": 0,
+          "self": 24,
+          "cross": 25,
+          "shuffled": 22,
+          "total": 32
+        },
+        "OR": {
+          "native": 0,
+          "self": 31,
+          "cross": 25,
+          "shuffled": 25,
+          "total": 32
+        }
+      },
+      "rows": [
+        {
+          "task": "fact",
+          "donor": 88,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 33,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 75,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 73,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 4,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 47,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 123,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 17,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 22,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 93,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 109,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 76,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 117,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 66,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 90,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 100,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 105,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 43,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 48,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 57,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 115,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 61,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 79,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 110,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 82,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 126,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 30,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 98,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 10,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 14,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 11,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 113,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 88,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 33,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 75,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 73,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 4,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 47,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 123,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 17,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 22,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 93,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 109,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 76,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 117,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 66,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 90,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 100,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 105,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 43,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 48,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 57,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 115,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 61,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 79,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 110,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 82,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 126,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 30,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 98,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 10,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 14,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 11,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 113,
+          "recipient": 75,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 88,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 33,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 75,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 73,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 4,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 47,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 123,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 17,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 22,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 93,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 109,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 76,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 117,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 66,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 90,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 100,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 105,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 43,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 48,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 57,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 115,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 61,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 79,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 110,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 82,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 126,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 30,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 98,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 10,
+          "recipient": 88,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 14,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 11,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 113,
+          "recipient": 4,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "native_training_domain": {
+        "A": 384,
+        "B": 384,
+        "total": 384
+      },
+      "calibration_ids": [
+        88,
+        19,
+        127,
+        75,
+        84,
+        22,
+        16,
+        32,
+        36,
+        118,
+        46,
+        20,
+        48,
+        107,
+        11,
+        122,
+        103,
+        93,
+        120,
+        37,
+        82,
+        106,
+        23,
+        60,
+        14,
+        4,
+        78,
+        53,
+        105,
+        95,
+        43,
+        25,
+        123,
+        109,
+        21,
+        108,
+        59,
+        90,
+        10,
+        100,
+        70,
+        56,
+        3,
+        9,
+        112,
+        81,
+        45,
+        104,
+        117,
+        97,
+        41,
+        116,
+        62,
+        76,
+        34,
+        55,
+        114,
+        5,
+        124,
+        40,
+        1,
+        83,
+        73,
+        80,
+        57,
+        47,
+        110,
+        126,
+        101,
+        74,
+        77,
+        18,
+        15,
+        69,
+        2,
+        58,
+        0,
+        61,
+        39,
+        44,
+        99,
+        30,
+        64,
+        92,
+        72,
+        24,
+        50,
+        29,
+        35,
+        38,
+        98,
+        13,
+        94,
+        67,
+        8,
+        31
+      ],
+      "heldout_alignment_ids": [
+        7,
+        87,
+        119,
+        51,
+        121,
+        89,
+        27,
+        6,
+        96,
+        17,
+        113,
+        68,
+        65,
+        79,
+        125,
+        71,
+        52,
+        86,
+        42,
+        111,
+        54,
+        66,
+        102,
+        115,
+        85,
+        33,
+        28,
+        49,
+        63,
+        91,
+        12,
+        26
+      ],
+      "counts": {
+        "fact": {
+          "native": 0,
+          "self": 2,
+          "cross": 3,
+          "shuffled": 0,
+          "total": 32
+        },
+        "AND": {
+          "native": 0,
+          "self": 8,
+          "cross": 8,
+          "shuffled": 1,
+          "total": 32
+        },
+        "OR": {
+          "native": 0,
+          "self": 1,
+          "cross": 0,
+          "shuffled": 0,
+          "total": 32
+        }
+      },
+      "rows": [
+        {
+          "task": "fact",
+          "donor": 7,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 87,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 119,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 51,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 121,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 89,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 27,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 6,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 96,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 17,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 113,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 68,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 65,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 79,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 125,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 71,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 52,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 86,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 42,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 111,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 54,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 66,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 102,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 115,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 85,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 33,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 28,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 49,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 63,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 91,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 12,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 26,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 7,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 87,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 119,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 51,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 121,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 89,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 27,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 6,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 96,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 17,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 113,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 68,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 65,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 79,
+          "recipient": 7,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 125,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 71,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 52,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 86,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 42,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 111,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 54,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 66,
+          "recipient": 7,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 102,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 115,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 85,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 33,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 28,
+          "recipient": 7,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 49,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 63,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 91,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 12,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 26,
+          "recipient": 79,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 7,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 87,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 119,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 51,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 121,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 89,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 27,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 6,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 96,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 17,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 113,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 68,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 65,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 79,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 125,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 71,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 52,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 86,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 42,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 111,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 54,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 66,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 102,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 115,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 85,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 33,
+          "recipient": 7,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 28,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 49,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 63,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 91,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 12,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 26,
+          "recipient": 87,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "native_training_domain": {
+        "A": 384,
+        "B": 384,
+        "total": 384
+      },
+      "calibration_ids": [
+        73,
+        95,
+        96,
+        108,
+        28,
+        90,
+        27,
+        59,
+        17,
+        126,
+        51,
+        72,
+        4,
+        57,
+        125,
+        76,
+        43,
+        93,
+        49,
+        77,
+        1,
+        69,
+        8,
+        26,
+        105,
+        58,
+        117,
+        56,
+        92,
+        109,
+        35,
+        24,
+        23,
+        9,
+        84,
+        118,
+        12,
+        71,
+        78,
+        103,
+        114,
+        86,
+        106,
+        30,
+        29,
+        67,
+        6,
+        18,
+        60,
+        0,
+        50,
+        121,
+        7,
+        68,
+        41,
+        75,
+        44,
+        89,
+        91,
+        80,
+        74,
+        5,
+        31,
+        83,
+        97,
+        102,
+        52,
+        34,
+        20,
+        64,
+        99,
+        45,
+        65,
+        21,
+        47,
+        79,
+        110,
+        101,
+        33,
+        25,
+        124,
+        46,
+        38,
+        123,
+        94,
+        111,
+        120,
+        3,
+        36,
+        63,
+        119,
+        13,
+        100,
+        37,
+        88,
+        53
+      ],
+      "heldout_alignment_ids": [
+        82,
+        112,
+        40,
+        70,
+        2,
+        62,
+        127,
+        16,
+        113,
+        87,
+        85,
+        66,
+        104,
+        61,
+        22,
+        11,
+        55,
+        54,
+        116,
+        14,
+        10,
+        15,
+        81,
+        122,
+        107,
+        42,
+        39,
+        48,
+        98,
+        115,
+        19,
+        32
+      ],
+      "counts": {
+        "fact": {
+          "native": 0,
+          "self": 24,
+          "cross": 25,
+          "shuffled": 2,
+          "total": 32
+        },
+        "AND": {
+          "native": 0,
+          "self": 17,
+          "cross": 17,
+          "shuffled": 11,
+          "total": 32
+        },
+        "OR": {
+          "native": 0,
+          "self": 31,
+          "cross": 27,
+          "shuffled": 13,
+          "total": 32
+        }
+      },
+      "rows": [
+        {
+          "task": "fact",
+          "donor": 82,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 112,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 40,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 70,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 2,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 62,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 127,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 16,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 113,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 87,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 85,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 66,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 104,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 61,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 22,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 11,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 55,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 54,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 116,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 14,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 10,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 15,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 81,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 122,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 107,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 42,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 39,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 48,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 98,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 115,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 19,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "fact",
+          "donor": 32,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 82,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 112,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 40,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 70,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 2,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 62,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 127,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 16,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 113,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 87,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 85,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 66,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 104,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 61,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 22,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 11,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 55,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 54,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 116,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 14,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 10,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 15,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 81,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 122,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 107,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 42,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 39,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 48,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 98,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 115,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 19,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "AND",
+          "donor": 32,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 82,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 112,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 40,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 70,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 2,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 62,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 127,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 16,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 113,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 87,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 85,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 66,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 104,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 61,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 22,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 11,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 55,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 54,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 116,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 14,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 10,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 15,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 81,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 122,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 107,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 42,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 39,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 48,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 98,
+          "recipient": 112,
+          "target": 0,
+          "predictions": {
+            "native": 1,
+            "self": 0,
+            "cross": 0,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 115,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 1
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 19,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 1,
+            "shuffled": 0
+          }
+        },
+        {
+          "task": "OR",
+          "donor": 32,
+          "recipient": 82,
+          "target": 1,
+          "predictions": {
+            "native": 0,
+            "self": 1,
+            "cross": 0,
+            "shuffled": 1
+          }
+        }
+      ]
+    }
+  ]
+}
