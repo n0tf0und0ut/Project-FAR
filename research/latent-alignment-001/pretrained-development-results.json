@@ -1,0 +1,202 @@
+{
+  "status": "DEVELOPMENT_ONLY",
+  "all": {
+    "n": 8,
+    "counts": {
+      "native": 0,
+      "self": 6,
+      "cross": 0,
+      "shuffled": 0,
+      "random": 0
+    }
+  },
+  "mutually_recalled": {
+    "n": 3,
+    "counts": {
+      "native": 0,
+      "self": 2,
+      "cross": 0,
+      "shuffled": 0,
+      "random": 0
+    }
+  },
+  "records": [
+    {
+      "donor": "Belgium",
+      "recipient": "Netherlands",
+      "target": 27713,
+      "mutually_recalled": false,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 23289,
+        "self": 27713,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 3807
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Netherlands",
+      "recipient": "Switzerland",
+      "target": 23289,
+      "mutually_recalled": true,
+      "recipient_native_correct": false,
+      "predictions": {
+        "native": 3807,
+        "self": 23289,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Switzerland",
+      "recipient": "Czechia",
+      "target": 11676,
+      "mutually_recalled": false,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 31567,
+        "self": 260,
+        "cross": 31567,
+        "shuffled": 31567,
+        "random": 31567
+      },
+      "success": {
+        "native": false,
+        "self": false,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Czechia",
+      "recipient": "Tunisia",
+      "target": 31567,
+      "mutually_recalled": true,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 48717,
+        "self": 260,
+        "cross": 18252,
+        "shuffled": 260,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": false,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Tunisia",
+      "recipient": "Afghanistan",
+      "target": 48717,
+      "mutually_recalled": true,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 49079,
+        "self": 48717,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Afghanistan",
+      "recipient": "Philippines",
+      "target": 49079,
+      "mutually_recalled": false,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 35288,
+        "self": 49079,
+        "cross": 260,
+        "shuffled": 3807,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "Philippines",
+      "recipient": "South Korea",
+      "target": 35288,
+      "mutually_recalled": false,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 39903,
+        "self": 35288,
+        "cross": 3807,
+        "shuffled": 3807,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    },
+    {
+      "donor": "South Korea",
+      "recipient": "Belgium",
+      "target": 39903,
+      "mutually_recalled": false,
+      "recipient_native_correct": true,
+      "predictions": {
+        "native": 27713,
+        "self": 39903,
+        "cross": 260,
+        "shuffled": 260,
+        "random": 260
+      },
+      "success": {
+        "native": false,
+        "self": true,
+        "cross": false,
+        "shuffled": false,
+        "random": false
+      }
+    }
+  ],
+  "seconds": 30.34870987,
+  "provenance": {
+    "run_id": 47379279843,
+    "job_id": 145202682232,
+    "head_sha": "43b5e2023438e49275e23dee135bcc0f4118e4c9",
+    "artifact_id": 15863732244,
+    "artifact_zip_sha256": "aef1e6b0b82e6dd2804cf01c97552b605ebe8efa87c4f79d23ae65b16e0646a0",
+    "source": "Parsed completed job log, counts independently recomputed from token predictions; normalized serialization"
+  }
+}
