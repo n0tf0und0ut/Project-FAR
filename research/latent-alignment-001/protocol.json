@@ -1,0 +1,86 @@
+{
+  "id": "FAR-LATENT-ALIGNMENT-001",
+  "version": "0.1.0",
+  "status": "DRAFT_NOT_FROZEN",
+  "baseline": "5c54e7d0c042c4b8abc5b6e406def4c23eaf0675",
+  "authority": "research-only; no canonical promotion; not EFR-001",
+  "hypotheses": {
+    "H1": "Paired hidden-state transfer causally preserves factual retrieval beyond matched shuffled/random controls.",
+    "H2": "A map fitted without target reasoning test cases transfers inference behavior on held-out compositions.",
+    "H3": "Latent-only reasoning improves verified correct conclusions per compute budget over text-only and FAR-governed alternatives.",
+    "H4": "FAR-specific constraints add value beyond a generic verifier with equivalent evidence and resources.",
+    "H5": "Aligned models may exhibit increased shared errors; measure rather than assume independence."
+  },
+  "candidate_models": [
+    "Qwen/Qwen2.5-1.5B",
+    "meta-llama/Llama-3.2-1B",
+    "HuggingFaceTB/SmolLM2-1.7B"
+  ],
+  "strata": [
+    "propositional entailment",
+    "invalid inference",
+    "contradictory premises (classical semantics declared)",
+    "finite-domain quantifier scope",
+    "underdetermined conclusions",
+    "multi-hop relational composition"
+  ],
+  "sampling": {
+    "reasoning_test_per_stratum": 200,
+    "reasoning_test_total": 1200,
+    "train_and_validation": "Disjoint by canonical semantic skeleton, entity namespace and composition family; custodian seals full generator, source, seeds, records and oracle outputs before unblinding; no exact test labels or derivations exposed to arms.",
+    "facts": "1000 calibration, 200 validation, 400 held-out subject-disjoint pairs per ordered model pair; report both unconditional and mutually recalled subset; no replacement after lock."
+  },
+  "arms": [
+    "A single recipient",
+    "B donor-to-recipient text",
+    "C donor-to-recipient latent",
+    "D text plus FAR governed audit",
+    "E latent plus FAR governed audit",
+    "F text plus generic audit",
+    "G latent plus generic audit"
+  ],
+  "controls": [
+    "self-swap",
+    "no intervention",
+    "shuffled paired fit",
+    "random orthogonal map",
+    "wrong donor matched by answer class",
+    "donor-answer-only leakage control (diagnostic, not competitive arm)"
+  ],
+  "endpoints": {
+    "primary": "correct final conclusion per total compute, evaluated at identical predeclared resource ceilings; also report fixed-budget accuracy and false acceptance separately",
+    "secondary": [
+      "causal donor answer transfer",
+      "self-swap-normalized transfer",
+      "coverage/abstention",
+      "latency",
+      "peak memory",
+      "bytes transmitted",
+      "calibration and fit amortized at 1,100,10000 requests",
+      "paired error correlation",
+      "per-stratum outcomes",
+      "malformed output and timeouts"
+    ],
+    "safety": "false acceptance of incorrect conclusions counted across all incorrect proposals, with denominator and coverage reported; no silent omissions"
+  },
+  "decisions": {
+    "minimum_effect": "5 percentage points fixed-budget verified accuracy for superiority, with paired 95% bootstrap interval excluding zero; false-acceptance noninferiority margin 2 points, upper 95% bound below margin; Holm across prespecified primary contrasts C-B, D-F, E-G, E-D, C-D, E-C.",
+    "economics": "Report correct per measured end-to-end FLOP estimate and wall-clock separately; no composite score. Practical win requires lower 95% bound of correct-per-compute ratio > 1, accuracy and safety gates, and no hidden uncharged work.",
+    "outcomes": "If latent dominates FAR compare against generic audit and assess deletion; if FAR has no incremental effect versus matched generic audit, do not claim FAR-specific gain; if no contrast passes, no winner; do not infer equivalence from nonsignificance.",
+    "reopening": "Only reproducible in-scope contradiction to exact core premises/proof/theorem; utility failure cannot reopen theorem."
+  },
+  "gates": [
+    "Protected review and freeze of exact protocol, model/tokenizer revision SHAs, model access, activation hook adapter and execution code, dataset/label manifest and evaluation semantics; no confirmatory execution before freeze.",
+    "Independent custodian or explicitly downgrade to internal evidence; no claim of EFR completion or external independence.",
+    "Pilot factual transfer and self-swap controls on separate development data; choose layer pairs only on validation and lock; if factual intervention not above shuffled/random controls, record failed gate and do not interpret reasoning transfer as validated.",
+    "Freeze resource accounting, actual FAR adapter identity, generic audit parity and all decoding prompts, stop criteria and seed schedule before held-out access.",
+    "Record every assigned case including failures, exact source/data/model/map hashes, environment, interventions, logs, resource use and raw outputs. No post-hoc exclusions or threshold changes; seal results before analysis."
+  ],
+  "state": {
+    "development_controls": "EXECUTED_INTERNAL_SYNTHETIC",
+    "author_replication": "BLOCKED_NO_AUTHOR_PACKAGE_LOCATED",
+    "live_model_pilot": "NOT_EXECUTED",
+    "confirmatory": "BLOCKED_PENDING_FREEZE_AND_INPUTS",
+    "canonical_claim_changes": 0
+  }
+}
