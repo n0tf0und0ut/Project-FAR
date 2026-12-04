@@ -3377,7 +3377,7 @@
         {
           "task": "AND",
           "donor": 55,
-          "recipient": 82,
+          "recipient": 112,
           "target": 0,
           "predictions": {
             "native": 1,
@@ -3389,7 +3389,7 @@
         {
           "task": "AND",
           "donor": 54,
-          "recipient": 112,
+          "recipient": 82,
           "target": 1,
           "predictions": {
             "native": 0,
