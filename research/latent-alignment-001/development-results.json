@@ -1,0 +1,90 @@
+{
+  "status": "DEVELOPMENT_CONTROLS_PASS",
+  "scope": "synthetic; no LLM, external or FAR product utility claim",
+  "partition_controls": [
+    {
+      "n": 2,
+      "partitions": 2,
+      "universal_minima": 0,
+      "contracts_unique_minimum": 2
+    },
+    {
+      "n": 3,
+      "partitions": 5,
+      "universal_minima": 0,
+      "contracts_unique_minimum": 5
+    },
+    {
+      "n": 4,
+      "partitions": 15,
+      "universal_minima": 0,
+      "contracts_unique_minimum": 15
+    },
+    {
+      "n": 5,
+      "partitions": 52,
+      "universal_minima": 0,
+      "contracts_unique_minimum": 52
+    },
+    {
+      "n": 6,
+      "partitions": 203,
+      "universal_minima": 0,
+      "contracts_unique_minimum": 203
+    }
+  ],
+  "geometry_controls": [
+    {
+      "reflection": false,
+      "train": 100,
+      "test": 100,
+      "max_error": 5.0242958677880805e-15
+    },
+    {
+      "reflection": true,
+      "train": 100,
+      "test": 100,
+      "max_error": 7.32410687763558e-15
+    }
+  ],
+  "exact_inference_counterexample": {
+    "rows": [
+      {
+        "p": 0,
+        "q": 0,
+        "fact_A": 0,
+        "fact_B": 0,
+        "infer_A": 0,
+        "infer_B": 0
+      },
+      {
+        "p": 0,
+        "q": 1,
+        "fact_A": 0,
+        "fact_B": 0,
+        "infer_A": 0,
+        "infer_B": 1
+      },
+      {
+        "p": 1,
+        "q": 0,
+        "fact_A": 1,
+        "fact_B": 1,
+        "infer_A": 0,
+        "infer_B": 1
+      },
+      {
+        "p": 1,
+        "q": 1,
+        "fact_A": 1,
+        "fact_B": 1,
+        "infer_A": 1,
+        "infer_B": 1
+      }
+    ],
+    "fact_agreement": 4,
+    "inference_agreement": 2,
+    "total": 4
+  },
+  "omitted_parameter_collisions": 2
+}
