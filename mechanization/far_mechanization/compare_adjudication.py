@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Iterable, Iterator, Mapping, Sequence
 
 PACKAGE_SCHEMA = "far-evidence-package/1.0"
 COMPARISON_SCHEMA = "far-evidence-comparison/1.0"
@@ -139,18 +139,25 @@ def _reject_unknown_keys(value: Mapping[str, Any], allowed: set[str], path: str)
 
 
 def _require_exact_keys(value: Mapping[str, Any], expected: set[str], path: str) -> None:
+    keys = value.keys()
+    if keys == expected:
+        return
     _reject_unknown_keys(value, expected, path)
-    missing = sorted(expected - set(value))
+    missing = sorted(expected - keys)
     if missing:
         raise InterfaceError(f"{path} missing required fields: {', '.join(missing)}")
 
 
 def _string_list(value: Any, path: str) -> list[str]:
     items = _require_list(value, path)
-    result = [_require_string(item, f"{path}[{index}]") for index, item in enumerate(items)]
-    if len(result) != len(set(result)):
+    result = []
+    for index, item in enumerate(items):
+        if not isinstance(item, str) or not item.strip():
+            _require_string(item, f"{path}[{index}]")
+        result.append(item)
+    if len(result) > 1 and len(result) != len(set(result)):
         raise InterfaceError(f"{path} contains duplicates")
-    return sorted(result)
+    return sorted(result) if len(result) > 1 else result
 
 
 def _metadata(value: Any, path: str) -> dict[str, Any]:
@@ -165,7 +172,7 @@ def _metadata(value: Any, path: str) -> dict[str, Any]:
 
 
 def _normalize_claim(raw: Any, path: str) -> dict[str, Any]:
-    claim = dict(_require_mapping(raw, path))
+    claim = raw if type(raw) is dict else dict(_require_mapping(raw, path))
     _require_exact_keys(claim, _CLAIM_KEYS, path)
     claim_id = _require_string(claim["claim_id"], f"{path}.claim_id")
     status = _require_string(claim["status"], f"{path}.status")
@@ -202,6 +209,8 @@ def normalize_package(value: Any) -> dict[str, Any]:
         raise InterfaceError(f"duplicate claim_id: {duplicate}")
     known = set(claim_ids)
     for claim in claims:
+        if not claim["contradicts"]:
+            continue
         invalid = sorted(set(claim["contradicts"]) - known)
         if invalid:
             raise InterfaceError(
@@ -241,23 +250,84 @@ def _classify(left: Mapping[str, Any] | None, right: Mapping[str, Any] | None) -
 
 
 def _mechanical_differences(left: Mapping[str, Any] | None, right: Mapping[str, Any] | None) -> dict[str, Any]:
-    return {
-        "statement_equal": bool(left and right and left["statement"] == right["statement"]),
-        "status_equal": bool(left and right and left["status"] == right["status"]),
-        "support_only_left": sorted(set((left or {}).get("support", [])) - set((right or {}).get("support", []))),
-        "support_only_right": sorted(set((right or {}).get("support", [])) - set((left or {}).get("support", []))),
-        "assumptions_only_left": sorted(set((left or {}).get("assumptions", [])) - set((right or {}).get("assumptions", []))),
-        "assumptions_only_right": sorted(set((right or {}).get("assumptions", [])) - set((left or {}).get("assumptions", []))),
-        "boundaries_only_left": sorted(set((left or {}).get("boundaries", [])) - set((right or {}).get("boundaries", []))),
-        "boundaries_only_right": sorted(set((right or {}).get("boundaries", [])) - set((left or {}).get("boundaries", []))),
-    }
+    both = left is not None and right is not None
+    result = {"statement_equal": both and left["statement"] == right["statement"],
+              "status_equal": both and left["status"] == right["status"]}
+    for field in ("support", "assumptions", "boundaries"):
+        a = left[field] if left is not None else []
+        b = right[field] if right is not None else []
+        if a == b:
+            only_left, only_right = [], []
+        elif not a or not b:
+            only_left, only_right = a.copy(), b.copy()
+        elif len(a) == len(b) == 1:
+            only_left, only_right = a.copy(), b.copy()
+        else:
+            aset, bset = set(a), set(b)
+            only_left, only_right = sorted(aset - bset), sorted(bset - aset)
+        result[field + "_only_left"] = only_left
+        result[field + "_only_right"] = only_right
+    return result
+
+
+def _normalized_package_bytes(package: Mapping[str, Any]) -> bytes:
+    # Package/claim keys are fixed after validation. The representation is
+    # byte-identical to canonical_json_bytes, including indentation and UTF-8.
+    quote = json.encoder.encode_basestring
+
+    def strings(values: list[str], pad: str, end: str) -> str:
+        if not values:
+            return "[]"
+        return "[\n" + pad + (",\n" + pad).join(map(quote, values)) + "\n" + end + "]"
+
+    def claim_list(values: list[str]) -> str:
+        return strings(values, "        ", "      ")
+
+    claims = [
+        '    {\n      "assumptions": ' + claim_list(c["assumptions"])
+        + ',\n      "boundaries": ' + claim_list(c["boundaries"])
+        + ',\n      "claim_id": ' + quote(c["claim_id"])
+        + ',\n      "contradicts": ' + claim_list(c["contradicts"])
+        + ',\n      "statement": ' + quote(c["statement"])
+        + ',\n      "status": ' + quote(c["status"])
+        + ',\n      "support": ' + claim_list(c["support"]) + "\n    }"
+        for c in package["claims"]
+    ]
+    metadata = package["metadata"]
+    metadata_json = ("{\n" + ",\n".join(
+        "    " + quote(k) + ": " + (quote(v) if isinstance(v, str) else json.dumps(v, allow_nan=False))
+        for k, v in metadata.items()) + "\n  }") if metadata else "{}"
+    return ('{\n  "boundaries": ' + strings(package["boundaries"], "    ", "  ")
+            + ',\n  "claims": [\n' + ",\n".join(claims) + '\n  ],\n  "metadata": ' + metadata_json
+            + ',\n  "package_id": ' + quote(package["package_id"])
+            + ',\n  "schema": ' + quote(package["schema"])
+            + ',\n  "subject_id": ' + quote(package["subject_id"]) + "\n}\n").encode("utf-8")
 
 
 def compare_packages(left_value: Any, right_value: Any) -> dict[str, Any]:
     left = normalize_package(left_value)
     right = normalize_package(right_value)
-    left_hash = artifact_sha256(left)
-    right_hash = artifact_sha256(right)
+    return _compare_normalized(left, right, sha256_bytes(_normalized_package_bytes(left)),
+                               sha256_bytes(_normalized_package_bytes(right)))
+
+
+def compare_against(reference: Any, candidates: Iterable[Any]) -> Iterator[dict[str, Any]]:
+    """Compare a validated reference snapshot to each candidate in input order.
+
+    Validation starts when the iterator is first consumed. Each result owns
+    its mutable report fields, and candidate validation is never cached.
+    """
+    left = normalize_package(reference)
+    left_hash = sha256_bytes(_normalized_package_bytes(left))
+    for candidate in candidates:
+        right = normalize_package(candidate)
+        yield _compare_normalized(left, right, left_hash,
+                                  sha256_bytes(_normalized_package_bytes(right)),
+                                  copy_reference=True)
+
+
+def _compare_normalized(left: dict[str, Any], right: dict[str, Any], left_hash: str,
+                        right_hash: str, *, copy_reference: bool = False) -> dict[str, Any]:
     if left_hash == right_hash:
         raise InterfaceError("comparison requires two distinct canonical packages")
 
@@ -272,7 +342,8 @@ def compare_packages(left_value: Any, right_value: Any) -> dict[str, Any]:
                 "finding_id": _finding_id(left_hash, right_hash, claim_id),
                 "claim_id": claim_id,
                 "classification": _classify(left_claim, right_claim),
-                "left": left_claim,
+                "left": ({k: v.copy() if isinstance(v, list) else v for k, v in left_claim.items()}
+                         if copy_reference and left_claim is not None else left_claim),
                 "right": right_claim,
                 "mechanical_differences": _mechanical_differences(left_claim, right_claim),
             }
@@ -504,19 +575,59 @@ def read_json(path: str | Path) -> Any:
         raise InterfaceError(f"invalid JSON in {path}: {exc}") from exc
 
 
-def write_json(path: str | Path, value: object, *, force: bool = False) -> None:
+def comparison_reports_bytes(reports: list[dict[str, Any]]) -> bytes:
+    """Serialize comparison reports in the same canonical representation.
+
+    This path serves report structures constructed by this module. Delegate
+    unusual objects to the canonical encoder rather than changing encoding.
+    """
+    quote = json.encoder.encode_basestring
+    pads = tuple("  " * i for i in range(16))
+
+    def render(value: Any, depth: int) -> str:
+        if type(value) is str:
+            return quote(value)
+        if value is None:
+            return "null"
+        if type(value) is bool:
+            return "true" if value else "false"
+        if type(value) is int:
+            return str(value)
+        if depth >= len(pads) - 1:
+            raise TypeError
+        separator = ",\n" + pads[depth + 1]
+        if type(value) is list:
+            if not value:
+                return "[]"
+            return "[\n" + pads[depth + 1] + separator.join(render(v, depth + 1) for v in value) + "\n" + pads[depth] + "]"
+        if type(value) is dict:
+            if not value:
+                return "{}"
+            return ("{\n" + pads[depth + 1] + separator.join(quote(k) + ": " + render(value[k], depth + 1)
+                    for k in sorted(value)) + "\n" + pads[depth] + "}")
+        raise TypeError
+
+    try:
+        return (render(reports, 0) + "\n").encode("utf-8")
+    except (TypeError, RecursionError):
+        return canonical_json_bytes(reports)
+
+
+def write_json(path: str | Path, value: object, *, force: bool = False,
+               _encode: Callable[[Any], bytes] = canonical_json_bytes) -> None:
     target = Path(path)
     if target.exists() and not force:
         raise InterfaceError(f"refusing to overwrite existing file: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(canonical_json_bytes(value))
+    target.write_bytes(_encode(value))
 
 
-def _emit(value: object, output: str | None, force: bool) -> None:
+def _emit(value: object, output: str | None, force: bool, *, batch: bool = False) -> None:
+    encode = comparison_reports_bytes if batch else canonical_json_bytes
     if output:
-        write_json(output, value, force=force)
+        write_json(output, value, force=force, _encode=encode)
     else:
-        sys.stdout.buffer.write(canonical_json_bytes(value))
+        sys.stdout.buffer.write(encode(value))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -537,6 +648,12 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("--output-file")
     compare.add_argument("--force", action="store_true")
 
+    batch = sub.add_parser("compare-batch", help="compare a reference with an array of evidence packages")
+    batch.add_argument("reference")
+    batch.add_argument("candidates")
+    batch.add_argument("--output-file")
+    batch.add_argument("--force", action="store_true")
+
     adjudicate_cmd = sub.add_parser("adjudicate", help="validate a separate adjudication record")
     adjudicate_cmd.add_argument("comparison")
     adjudicate_cmd.add_argument("adjudication")
@@ -552,9 +669,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = normalize_package(read_json(args.package))
         elif args.command == "compare":
             result = compare_packages(read_json(args.left), read_json(args.right))
+        elif args.command == "compare-batch":
+            reference = read_json(args.reference)
+            candidates = _require_list(read_json(args.candidates), "candidates")
+            result = list(compare_against(reference, candidates))
         else:
             result = adjudicate(read_json(args.comparison), read_json(args.adjudication))
-        _emit(result, args.output_file, args.force)
+        _emit(result, args.output_file, args.force, batch=args.command == "compare-batch")
         return 0
     except InterfaceError as exc:
         sys.stderr.write(f"far-evidence: {exc}\n")
