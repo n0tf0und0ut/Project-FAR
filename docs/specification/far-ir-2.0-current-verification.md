@@ -18,22 +18,24 @@ The baseline specification and verifier are not edited. The specification is git
 
 ## Rule
 
-Current far-ir/2.0 verification (rule v1.1) is the errata 1 reference verifier followed by one additional rule, applied to the same parsed document:
+Current far-ir/2.0 verification (rule v1.1) uses errata 1 with the freeze-time correction below, and applies one additional outcome rule to the parsed record:
 
 > A report whose `outcome` is `PROVED` or `REFUTED` is accepted only when `report.evidence.status` is `CHECKED_FINITE_EXPLICIT`.
 
-Records with any other outcome (`OPEN`, `BLOCKED`, `UNDERDETERMINED`, `NOT_APPLICABLE`, `HISTORICAL_SUPERSEDED`, `Unknown`) are unaffected. For every record whose determinate outcome is backed by checked evidence, current and errata 1 verification return identical diagnostics.
+Records with any other outcome (`OPEN`, `BLOCKED`, `UNDERDETERMINED`, `NOT_APPLICABLE`, `HISTORICAL_SUPERSEDED`, `Unknown`) are unaffected by the outcome rule. For records with checked determinate evidence, current and errata 1 diagnostics differ only when the freeze-time correction below changes the result.
 
-A file is read and parsed exactly once, and both errata 1 and the additional rule see that same in-memory document. An unreadable file (missing, not UTF-8, or not RFC 8259 JSON) yields only `UNREADABLE_CONTRACT`.
+A file is read and parsed exactly once. Current verification may give errata 1 a local view of the validated timestamp; it does not edit the record or change the contract bytes being checked. An unreadable file (missing, not UTF-8, or not RFC 8259 JSON) yields only `UNREADABLE_CONTRACT`.
+
+For current verification, numeric RFC 3339 freeze offsets must have hours 00–23 and minutes 00–59. Positive leap seconds are accepted only for UTC insertions listed in the [IERS table through Bulletin 72](https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat), including equivalent representations using a numeric offset. The checked-in table is deterministic and must be updated after any newly announced insertion; it never guesses future leap seconds. The historical errata-1 verifier used by frozen EFR inputs is unchanged.
 
 ## Rule versions
 
 | Version | Verifier | Definition | Status |
 |---|---|---|---|
 | v1.0 | `contract_v2_strict` | frozen baseline followed by the rule above | Superseded for current surfaces. Retained byte-identical because `EFR-001` comparator amendment v2.0 binds it by git blob for the `EFR-HD2` FAR-arm report and the H1/A1 machine lane. |
-| v1.1 | `contract_v2_strict_v11` | [errata 1](far-ir-2.0-errata-1.md) followed by the rule above, taken unchanged from v1.0 | Current. |
+| v1.1 | `contract_v2_strict_v11` | [errata 1](far-ir-2.0-errata-1.md) with the freeze-time correction, followed by the outcome rule unchanged from v1.0 | Current. |
 
-The two versions differ only on records that trigger an errata 1 correction: a non-RFC 8259 file or non-finite number, a repeated or overlapping quotient class, or a non-RFC3339 `frozen_at` on a `FROZEN` record. Across every tracked `far-ir/2.0` record they differ only on the four root-of-trust audit adversarial records built to trigger those defects.
+The versions can differ when errata 1 changes JSON intake, quotient-class handling or freeze time validation, or when the current freeze-time correction applies. Historical EFR comparisons continue to use their pinned versions.
 
 ## Additional diagnostic
 

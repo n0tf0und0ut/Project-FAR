@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, os, subprocess, sys
+import argparse, hashlib, os, stat, subprocess, sys
 from pathlib import Path
 from common_health import DEFAULT_HEALTH_TIMEOUT_SECONDS, ROOT, run, rel
 
@@ -15,9 +15,40 @@ def check_timeout(name: str, override: int | None) -> int:
         return int(os.environ['PROJECT_FAR_HEALTH_TIMEOUT'])
     return DEFAULT_CANONICAL_TEST_TIMEOUT_SECONDS if name == 'canonical tests' else DEFAULT_HEALTH_TIMEOUT_SECONDS
 
-def git_snapshot()->set[str]:
-    cp=subprocess.run(['git','status','--porcelain'],cwd=ROOT,text=True,capture_output=True)
-    return set(cp.stdout.splitlines())
+def git_snapshot()->tuple[bytes, bytes, bytes, bytes, dict[bytes, tuple[int, bytes]]]:
+    def git(*args: str) -> bytes:
+        return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True).stdout
+
+    head = git('rev-parse', '--verify', 'HEAD')
+    branch = git('rev-parse', '--symbolic-full-name', 'HEAD')
+    diff = ('diff', '--binary', '--no-ext-diff', '--no-textconv', '--no-color')
+    staged, working = git(*diff, '--cached'), git(*diff)
+    untracked = {}
+    for raw_path in git('ls-files', '--others', '--exclude-standard', '-z').split(b'\0'):
+        if not raw_path:
+            continue
+        path = ROOT / os.fsdecode(raw_path)
+        mode = path.lstat().st_mode
+        if stat.S_ISLNK(mode):
+            digest = hashlib.sha256(os.fsencode(os.readlink(path))).digest()
+        elif stat.S_ISREG(mode):
+            with path.open('rb') as f:
+                h = hashlib.sha256()
+                for block in iter(lambda: f.read(65536), b''):
+                    h.update(block)
+                digest = h.digest()
+        else:
+            raise OSError(f'cannot snapshot non-file path: {path.relative_to(ROOT)}')
+        untracked[raw_path] = mode, digest
+    return head, branch, staged, working, untracked
+
+
+def read_only_snapshot():
+    try:
+        return git_snapshot()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f'Cannot verify read-only health check: {exc}', file=sys.stderr)
+        return None
 
 def execute(checks,timeout_override:int|None,runner=run)->tuple[list,list]:
     failures=[]; warnings=[]
@@ -35,7 +66,7 @@ def main()->int:
     parser=argparse.ArgumentParser(); g=parser.add_mutually_exclusive_group(); g.add_argument('--fast',action='store_true'); g.add_argument('--full',action='store_true')
     parser.add_argument('--timeout',type=int,default=None,help='override every subprocess timeout; defaults: canonical tests 900s, individual checks 120s (or PROJECT_FAR_HEALTH_TIMEOUT)')
     parser.add_argument('--skip-canonical-tests',action='store_true',help='omit tools/run_tests.py when the caller already runs the canonical suite separately')
-    args=parser.parse_args(); full=args.full; before=git_snapshot(); checks=[]; missing=[]
+    args=parser.parse_args(); full=args.full; before=read_only_snapshot(); checks=[]; missing=[]
     def add(name,cmd,required=True): checks.append((name,cmd,required))
     def add_tool(tool,cmd,required=True):
         if (ROOT/'tools'/tool).exists(): add(tool,cmd,required)
@@ -79,8 +110,11 @@ def main()->int:
     failures,warnings=execute(checks,args.timeout)
     passed=len(checks)-len(failures)-len(warnings)
     for tool in missing: failures.append((f'missing health tool {tool}',[sys.executable,f'tools/{tool}'],1,f'listed health tool tools/{tool} does not exist',False))
-    caused=git_snapshot()-before
-    if caused: failures.append(('read-only health check',['git','status','--porcelain'],1,'\n'.join(sorted(caused)),False))
+    after = read_only_snapshot()
+    if before is None or after is None or before != after:
+        reason = ('Git snapshot unavailable' if before is None or after is None
+                  else 'HEAD, staged, unstaged or untracked content changed during health checks')
+        failures.append(('read-only health check', ['git', 'diff'], 1, reason, False))
     print('\nRepository health summary:'); print(f'passed: {passed} warnings: {len(warnings)} failures: {len(failures)}')
     if warnings:
         print('warning checks:')

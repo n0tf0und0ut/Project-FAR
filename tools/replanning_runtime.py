@@ -224,4 +224,9 @@ def run_replanning(*, frozen_plan: sub.OrchestrationPlan, objective: str,
             plan=round_plan, objective=objective, context=current_context,
             runtime=runtime, run_id=f"{run_prefix}-r{index}",
         ))
+    # No additional observer or planner runs at the round limit. Still report
+    # a block from the round that already executed (including the initial round).
+    current = rounds[-1]
+    if current.conflicts or current.status is sub.RunStatus.BLOCKED:
+        return finish("BLOCKED_OR_CONFLICT")
     return finish("REPLAN_ROUND_BUDGET_EXHAUSTED")

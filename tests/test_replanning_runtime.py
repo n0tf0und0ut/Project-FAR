@@ -238,6 +238,43 @@ class ReplanningRuntimeTests(unittest.TestCase):
         self.assertEqual(len(output.rounds[0].conflicts), 1)
         self.assertEqual(set(observed), {"worker", "second"})
 
+    def test_initial_conflict_is_reported_with_no_replans_allowed(self):
+        p = plan(two_workers=True)
+
+        def callback(a, task):
+            return report(task, findings=(sub.Finding(
+                finding_id=f"finding-{task.agent_id}", claim_id="claim-1",
+                disposition=(sub.FindingDisposition.SUPPORTS if task.agent_id == "worker"
+                             else sub.FindingDisposition.CONTRADICTS),
+                statement="bounded test observation",
+            ),))
+
+        runtime = sub.CallableRuntime({name: callback for name in p.by_id}, capabilities(p))
+        result = self.execute_replanning(frozen_plan=p, runtime=runtime, max_replans=0,
+                          observe=lambda _: self.fail("observer must not run after conflict"))
+        self.assertEqual(result.status, "BLOCKED_OR_CONFLICT")
+        self.assertEqual(len(result.rounds), 1)
+        self.assertEqual(len(result.rounds[0].conflicts), 1)
+
+    def test_conflict_in_last_allowed_round_takes_precedence_over_budget(self):
+        def callback(a, task):
+            if not any(x.artifact_id.startswith("REPLAN-EVENT-") for x in task.context):
+                return report(task, failed=True)
+            return report(task, findings=tuple(sub.Finding(
+                finding_id=f"finding-{i}", claim_id="claim-1", disposition=disposition,
+                statement="bounded test observation",
+            ) for i, disposition in enumerate((sub.FindingDisposition.SUPPORTS,
+                                                sub.FindingDisposition.CONTRADICTS))))
+
+        runtime = sub.CallableRuntime({name: callback for name in self.plan.by_id}, capabilities(self.plan))
+        for budget in (1, 2):
+            with self.subTest(budget=budget):
+                result = self.execute_replanning(runtime=runtime, max_replans=budget)
+                self.assertEqual(result.status, "BLOCKED_OR_CONFLICT")
+                self.assertEqual([x.status for x in result.rounds],
+                                 [sub.RunStatus.FAILED, sub.RunStatus.BLOCKED])
+                self.assertEqual(len(result.rounds[-1].conflicts), 1)
+
     def test_isolation_failure_is_caught_by_existing_orchestrator(self):
         broken = capabilities(self.plan)
         broken["worker"] = dataclasses.replace(broken["worker"], isolation_verified=False)
