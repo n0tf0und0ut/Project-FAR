@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import os
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -23,13 +24,14 @@ def get_requires_for_build_editable(config_settings=None):
 
 
 def _metadata() -> str:
+    project = tomllib.loads(Path(__file__).with_name("pyproject.toml").read_text(encoding="utf-8"))["project"]
     return "\n".join([
         "Metadata-Version: 2.1",
         "Name: project-far-mechanization",
         f"Version: {VERSION}",
         "Summary: Project FAR Phase 3 mechanization MVP",
         "Requires-Python: >=3.11",
-        "Requires-Dist: PyYAML>=6.0,<7",
+        *(f"Requires-Dist: {dependency}" for dependency in project["dependencies"]),
         "",
     ])
 
@@ -82,6 +84,10 @@ def _runtime_files(root: Path) -> dict[str, bytes]:
             files[path.relative_to(root).as_posix()] = path.read_bytes()
     for path in sorted((root / "schemas").rglob("*.json")):
         files[path.relative_to(root).as_posix()] = path.read_bytes()
+    conformance = root / "conformance" / "far-ir-1.0"
+    for path in sorted(conformance.rglob("*")):
+        if path.is_file() and path.suffix in {".json", ".yaml", ".yml"}:
+            files[path.relative_to(root).as_posix()] = path.read_bytes()
     return files
 
 

@@ -30,6 +30,14 @@ class HealthAndRunnerTests(unittest.TestCase):
     def test_zero_test_detection(self):
         with tempfile.TemporaryDirectory() as td:
             suite=run_tests.discover_suite(Path(td)); self.assertEqual(run_tests.count_tests(suite),0)
+    def test_fast_health_reuses_required_canonical_test_step(self):
+        manifest = json.loads((ROOT/'validation/manifest.json').read_text())
+        check = next(c for c in manifest["checks"] if c["id"] == "repository.health-fast")
+        self.assertIn("--skip-canonical-tests", check["command"])
+        self.assertIn("tests.canonical", check["depends_on"])
+        for profile in ("pr-fast", "health-fast"):
+            self.assertIn("tests.canonical", manifest["profiles"][profile])
+
     def test_optional_warning_check_simulation(self):
         failures,warnings=repo_health_check.execute([('optional',[sys.executable,'-c','raise SystemExit(3)'],False)],5)
         self.assertEqual(failures,[]); self.assertEqual([(w[0],w[2]) for w in warnings],[('optional',3)])
@@ -50,6 +58,32 @@ class HealthAndRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             code,_,output=self._main('--fast',root=Path(td))
         self.assertEqual(code,1); self.assertIn('missing health tool check_claim_status_ceiling.py',output)
+    def test_health_snapshot_detects_mutations_with_same_status(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root)
+            git("init", "--quiet")
+            tracked = root / "tracked"
+            tracked.write_text("baseline")
+            git("add", "tracked")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                "commit", "--quiet", "-m", "baseline")
+            tracked.write_text("already dirty")
+            untracked = root / "untracked"
+            untracked.write_text("original")
+            with patch.object(repo_health_check, "ROOT", root):
+                status = git("status", "--porcelain")
+                before = repo_health_check.git_snapshot()
+                self.assertEqual(before, repo_health_check.git_snapshot())
+                tracked.write_text("changed again")
+                self.assertEqual(status, git("status", "--porcelain"))
+                second = repo_health_check.git_snapshot()
+                self.assertNotEqual(before, second)
+                untracked.write_text("not original")
+                self.assertEqual(status, git("status", "--porcelain"))
+                self.assertNotEqual(second, repo_health_check.git_snapshot())
+
     def test_canonical_tests_run_unless_explicitly_skipped(self):
         code,names,_=self._main('--fast'); self.assertEqual(code,0); self.assertIn('canonical tests',names); self.assertIn('check_claim_status_ceiling.py',names)
         code,names,_=self._main('--fast','--skip-canonical-tests'); self.assertEqual(code,0); self.assertNotIn('canonical tests',names); self.assertIn('check_claim_status_ceiling.py',names)

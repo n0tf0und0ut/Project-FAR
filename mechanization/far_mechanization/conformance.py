@@ -115,7 +115,11 @@ def _run_roundtrip_case(case: Mapping[str, Any], root: Path) -> tuple[bool, tupl
 
 def _run_cli_case(case: Mapping[str, Any], root: Path) -> tuple[bool, tuple[str, ...], dict[str, Any]]:
     command = str(case.get("cli_command", "validate"))
-    args = [sys.executable, str(REPO_ROOT / "far"), command]
+    launcher = REPO_ROOT / "far"
+    if launcher.is_file():
+        args = [sys.executable, str(launcher), command]
+    else:
+        args = [sys.executable, "-m", "mechanization.far_mechanization.cli", command]
     if case.get("json_output"):
         args.extend(["--output", "json"])
     if case.get("input_path"):

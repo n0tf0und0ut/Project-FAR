@@ -1,6 +1,9 @@
 import os
 import json
 import subprocess
+import shutil
+import tomllib
+from email.parser import Parser
 import sys
 import tempfile
 import unittest
@@ -8,7 +11,10 @@ import venv
 import zipfile
 from pathlib import Path
 
-from far_build_backend import build_wheel
+import yaml
+
+from far_build_backend import DIST_INFO, build_wheel
+from tests.test_compare_adjudication import package as evidence_package
 from tests.test_far_intake_v1 import STAMP, manifest
 
 
@@ -42,14 +48,14 @@ class WheelRelocationTests(unittest.TestCase):
             self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
             cli = scripts / ("far-intake.exe" if os.name == "nt" else "far-intake")
 
-            def run(*args, expected=0):
+            def run(*args, expected=0, entry=cli):
                 result = subprocess.run(
                     # Invoke the installed entry-point file through the venv's
                     # pinned interpreter. This still exercises the generated
                     # console script while keeping exact-head tracing bound to
                     # the declared Python executable rather than a random
                     # temporary-path executable identity.
-                    [str(python), str(cli), *args], cwd=root, env=env, text=True,
+                    [str(python), str(entry), *args], cwd=root, env=env, text=True,
                     capture_output=True, timeout=10,
                 )
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
@@ -83,6 +89,28 @@ class WheelRelocationTests(unittest.TestCase):
             ready.write_text('{"id": "a", "id": "b"}', encoding="utf-8")
             self.assertFalse(run("validate", str(ready), expected=1)["valid"])
 
+            # Reuse the host's declared PyYAML dependency with the same interpreter
+            # version; do not give the venv access to the checkout or other packages.
+            purelib = subprocess.check_output(
+                [str(python), "-I", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
+                cwd=root, env=env, text=True, timeout=10,
+            ).strip()
+            shutil.copytree(Path(yaml.__file__).parent, Path(purelib) / "yaml",
+                            ignore=shutil.ignore_patterns("__pycache__"))
+            suffix = ".exe" if os.name == "nt" else ""
+            conformance = run("conformance", "--output", "json", entry=scripts / ("far" + suffix))
+            self.assertTrue(conformance["success"])
+            self.assertEqual(conformance["passed"], len(conformance["results"]))
+            self.assertTrue(any(case["case_id"].startswith("cli-") for case in conformance["results"]))
+
+            left, right = root / "left.json", root / "right.json"
+            left.write_text(json.dumps(evidence_package("left")), encoding="utf-8")
+            right.write_text(json.dumps(evidence_package("right", alternate=True)), encoding="utf-8")
+            evidence = run("compare", str(left), str(right), entry=scripts / ("far-evidence" + suffix))
+            self.assertTrue(evidence["subject_match"])
+            classes = {finding["claim_id"]: finding["classification"] for finding in evidence["findings"]}
+            self.assertEqual(classes["claim.temperature"], "contradiction")
+
     def test_noneditable_wheel_is_relocatable_for_far_intake(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -94,7 +122,12 @@ class WheelRelocationTests(unittest.TestCase):
             wheel_path = wheel_dir / build_wheel(str(wheel_dir))
             with zipfile.ZipFile(wheel_path) as archive:
                 names = set(archive.namelist())
+                metadata = Parser().parsestr(archive.read(f"{DIST_INFO}/METADATA").decode())
                 archive.extractall(target)
+            project = tomllib.loads(
+                (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text()
+            )["project"]
+            self.assertEqual(metadata.get_all("Requires-Dist"), project["dependencies"])
 
             self.assertIn("mechanization/far_mechanization/intake_v1.py", names)
             self.assertIn("jsonschema/__init__.py", names)

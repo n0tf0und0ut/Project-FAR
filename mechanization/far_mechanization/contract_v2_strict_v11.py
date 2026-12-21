@@ -10,12 +10,14 @@ class identity, overlap as non-partition, and ``FREEZE_TIME_INVALID``
 (``docs/specification/far-ir-2.0-errata-1.md``). It is the verifier for every current far-ir/2.0
 surface; see ``docs/specification/far-ir-2.0-current-verification.md``.
 
-A file is read and parsed exactly once; errata 1 and the determinate-outcome rule always apply to
-the same in-memory document.
+A file is read and parsed exactly once. A local timestamp view lets the current rule check
+freeze times without altering the original document or the historical errata 1 verifier.
 """
 from __future__ import annotations
 
 import json
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -74,12 +76,67 @@ __all__ = [
 ]
 
 
+# UTC insertion dates from IERS Bulletins C (day before each TAI-UTC increase).
+# Source table through Bulletin 72: https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat
+_POSITIVE_UTC_LEAP_DAYS = frozenset("""
+1972-06-30 1972-12-31 1973-12-31 1974-12-31 1975-12-31
+1976-12-31 1977-12-31 1978-12-31 1979-12-31 1981-06-30
+1982-06-30 1983-06-30 1985-06-30 1987-12-31 1989-12-31
+1990-12-31 1992-06-30 1993-06-30 1994-06-30 1995-12-31
+1997-06-30 1998-12-31 2005-12-31 2008-12-31 2012-06-30
+2015-06-30 2016-12-31
+""".split())
+_NUMERIC_OFFSET = re.compile(r"[+-]([0-9]{2}):([0-9]{2})\Z")
+_LEAP_TIMESTAMP = re.compile(
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:60(?:\.[0-9]+)?"
+    r"(?:[Zz]|[+-][0-9]{2}:[0-9]{2})"
+)
+
+
+def _errata_freeze_input(document: object) -> tuple[object, str | None]:
+    """Adapt the timestamp check without changing the frozen errata implementation."""
+    if not isinstance(document, dict) or not isinstance(document.get("freeze"), dict):
+        return document, None
+    freeze = document["freeze"]
+    original = freeze.get("frozen_at")
+    if freeze.get("status") != "FROZEN" or not isinstance(original, str):
+        return document, None
+    offset = _NUMERIC_OFFSET.search(original)
+    if offset and (int(offset[1]) > 23 or int(offset[2]) > 59):
+        # Preserve the original diagnostics ordering: force rejection in the time stage.
+        shadow = "invalid-offset"
+    elif _LEAP_TIMESTAMP.fullmatch(original):
+        # Python cannot represent second 60; check its UTC predecessor.
+        preceding = original[:17] + "59" + original[19:]
+        try:
+            parsed = datetime.fromisoformat(
+                preceding[:-1] + "+00:00" if preceding[-1] in "Zz" else preceding
+            ).astimezone(timezone.utc)
+        except (ValueError, OverflowError):
+            return document, None
+        if ((parsed.hour, parsed.minute, parsed.second) != (23, 59, 59)
+                or parsed.date().isoformat() not in _POSITIVE_UTC_LEAP_DAYS):
+            return document, None
+        shadow = preceding
+    else:
+        return document, None
+    return {**document, "freeze": {**freeze, "frozen_at": shadow}}, original
+
+
 def validate_contract(document: object) -> Any:
     """Validate one in-memory document under current (rule v1.1) far-ir/2.0 semantics."""
-    corrected = validate_contract_errata1(document)
+    errata_input, original_time = _errata_freeze_input(document)
+    corrected = validate_contract_errata1(errata_input)
+    diagnostics = corrected.diagnostics
+    if original_time is not None:
+        diagnostics = tuple(
+            ContractDiagnostic(d.code, f"frozen_at must be an RFC3339 date-time, got {original_time!r}", d.path)
+            if d.code == "FREEZE_TIME_INVALID" else d
+            for d in diagnostics
+        )
     # Re-created in this module's diagnostic type: standalone loading gives rule v1.0 its own baseline copy.
     determinate = tuple(ContractDiagnostic(d.code, d.message, d.path) for d in _rule_v1_0_diagnostics(document))
-    return ContractValidationResult(corrected.diagnostics + determinate)
+    return ContractValidationResult(diagnostics + determinate)
 
 
 def load_and_validate(path: str | Path) -> Any:
