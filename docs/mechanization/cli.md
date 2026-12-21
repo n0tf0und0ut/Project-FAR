@@ -6,8 +6,6 @@ The FAR CLI exposes the implemented Phase 3 mechanization capabilities for valid
 
 Install declared dependencies with `python -m pip install -r requirements.txt`. The repository entrypoint is `./far`, and the module entrypoint is `python -m mechanization.far_mechanization.cli`.
 
-The root wheel installs `far`, `far-evidence`, and `far-intake`, including the default `far conformance` fixture suite. Install it into a dedicated virtual environment. The wheel bundles a constrained, offline `jsonschema` module; it does not safely share that module namespace with upstream `jsonschema` (LIM-055).
-
 # Commands
 
 Implemented commands are `far validate`, `far parse`, `far normalize`, `far graph`, `far diagnostics`, `far stats`, `far export`, `far inspect`, `far version`, and `far help`.
